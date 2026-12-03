@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FityFeed | Homemade Post-Workout Protein Bowls in Kolkata</title>
+<meta name="description" content="FityFeed: fresh, weighed post-workout protein bowls in Kolkata. 39g to 48g protein per bowl, zero mayo, Gondhoraj Kasundi Velvet sauce. Gym gate and home delivery. Order on WhatsApp.">
+<meta name="theme-color" content="#14452F">
+<meta property="og:title" content="FityFeed | Fresh Macros, Kolkata Flavour">
+<meta property="og:description" content="Homemade post-workout protein bowls with 39g to 48g protein. Gym gate and home delivery across Kolkata.">
+<meta property="og:image" content="img/fityfeed-logo-full.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 30h48a24 22 0 0 1-48 0z' fill='%2314452F'/%3E%3Cpath d='M33 28c0-12 9-20 21-20 0 12-9 20-21 20z' fill='%234CAF50'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config={theme:{extend:{
+  colors:{cream:'#FAFBF8',sage:'#E2ECE5',forest:{DEFAULT:'#14452F',800:'#0F3624',600:'#1E5C40'},leaf:{DEFAULT:'#4CAF50',tint:'#E8F5E9',700:'#2E7D32'},gold:'#D97706',ink:'#1E293B'},
+  fontFamily:{display:['Outfit','system-ui','sans-serif'],sans:['Inter','system-ui','sans-serif']},
+  boxShadow:{card:'0 1px 2px rgba(20,69,47,.06),0 8px 24px -12px rgba(20,69,47,.18)',lift:'0 18px 40px -16px rgba(20,69,47,.35)'}
+}}}
+</script>
+<style>
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{-webkit-tap-highlight-color:transparent}
+  .dot{width:14px;height:14px;border:2px solid currentColor;border-radius:3px;display:inline-grid;place-items:center;flex:none}
+  .dot::after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .seg button[aria-pressed="true"]{background:#14452F;color:#fff;box-shadow:0 4px 12px -6px rgba(20,69,47,.6)}
+  .chip input:checked+span{border-color:#14452F;background:#E8F5E9;color:#14452F;box-shadow:inset 0 0 0 1px #14452F}
+  .chip input:focus-visible+span{outline:2px solid #4CAF50;outline-offset:2px}
+  details>summary{list-style:none;cursor:pointer}
+  details>summary::-webkit-details-marker{display:none}
+  details[open] .chev{transform:rotate(45deg)}
+  dialog::backdrop{background:rgba(15,54,36,.55);backdrop-filter:blur(3px)}
+  dialog[open]{animation:sheet .28s cubic-bezier(.2,.8,.2,1)}
+  @keyframes sheet{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+  .float{animation:bob 5s ease-in-out infinite}
+  .float.d2{animation-delay:-2.5s}
+  @keyframes bob{50%{transform:translateY(-8px)}}
+  .spin-slow{animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .card-hide{display:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased">
+
+<!-- ======================================================================
+     QUICK SETUP: paste your real details in the CONFIG block at the bottom
+     of this file (search for "FITYFEED CONFIG"). The WhatsApp number, UPI ID,
+     Google Maps, Instagram and Facebook links all come from there.
+     ====================================================================== -->
+
+<!-- ============ 1. STICKY NAV ============ -->
+<header id="top" class="sticky top-0 z-40 bg-cream/85 backdrop-blur border-b border-sage">
+  <nav class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3" aria-label="Main">
+    <a href="#top" class="flex items-center shrink-0" aria-label="FityFeed home">
+      <img src="img/fityfeed-logo.png" alt="FityFeed" width="148" height="60" class="h-9 sm:h-10 w-auto">
+    </a>
+    <ul class="hidden lg:flex items-center gap-7 text-[15px] font-medium text-forest">
+      <li><a class="hover:text-leaf transition" href="#menu">Menu &amp; Macros</a></li>
+      <li><a class="hover:text-leaf transition" href="#sauce">Signature Sauce</a></li>
+      <li><a class="hover:text-leaf transition" href="#passes">Weekly Passes</a></li>
+      <li><a class="hover:text-leaf transition" href="#how">How It Works</a></li>
+      <li><a class="hover:text-leaf transition" href="#faq">FAQ</a></li>
+    </ul>
+    <div class="flex items-center gap-2">
+      <a data-wa="greet" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-forest text-white px-4 h-10 text-sm font-semibold hover:bg-forest-600 transition shadow-card">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>
+        <span class="hidden sm:inline">Order on WhatsApp</span><span class="sm:hidden">Order</span>
+      </a>
+      <button id="navBtn" class="lg:hidden w-10 h-10 grid place-items-center rounded-full border border-sage bg-white text-forest" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mnav" class="lg:hidden hidden border-t border-sage bg-cream">
+    <ul class="max-w-6xl mx-auto px-4 py-3 grid gap-1 text-forest font-medium">
+      <li><a class="block py-2.5" href="#menu">Menu &amp; Macros</a></li>
+      <li><a class="block py-2.5" href="#sauce">Signature Sauce</a></li>
+      <li><a class="block py-2.5" href="#passes">Weekly Passes</a></li>
+      <li><a class="block py-2.5" href="#how">How It Works</a></li>
+      <li><a class="block py-2.5" href="#faq">FAQ</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ============ 2. HERO ============ -->
+<section class="relative overflow-hidden">
+  <div aria-hidden="true" class="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full bg-leaf-tint"></div>
+  <div aria-hidden="true" class="absolute top-[60%] -left-24 w-72 h-72 rounded-full bg-leaf-tint/70"></div>
+  <div class="relative max-w-6xl mx-auto px-4 pt-10 pb-14 sm:pt-16 lg:pt-20 lg:pb-24 grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-14 items-center">
+    <div>
+      <p class="inline-flex items-center gap-2 rounded-full bg-white border border-sage px-3 py-1.5 text-xs sm:text-sm font-semibold text-forest">
+        <span class="w-2 h-2 rounded-full bg-leaf"></span> Fresh Macros, Kolkata Flavour
+      </p>
+      <h1 class="font-display font-extrabold text-forest text-[34px] leading-[1.08] sm:text-5xl lg:text-[56px] mt-4 tracking-tight">
+        Post-Workout Protein Bowls. <span class="text-leaf-700">Built for Gains,</span> Seasoned for Kolkata.
+      </h1>
+      <p class="mt-5 text-base sm:text-lg text-ink/80 max-w-xl leading-relaxed">
+        <strong class="text-forest">39g–48g clean protein per bowl.</strong> Freshly prepped chicken, paneer, soya, crunchy salad &amp; ruby pomegranate, paired with our zero-mayo <strong class="text-forest">Gondhoraj Kasundi Velvet</strong> sauce.
+      </p>
+      <div class="mt-7 flex flex-col sm:flex-row gap-3">
+        <button data-order="muscle" class="inline-flex justify-center items-center gap-2 rounded-full bg-forest text-white px-6 h-[52px] font-semibold hover:bg-forest-600 transition shadow-lift">
+          Order Bowl on WhatsApp
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <a href="#passes" class="inline-flex justify-center items-center rounded-full bg-white border-2 border-forest text-forest px-6 h-[52px] font-semibold hover:bg-leaf-tint transition">View Weekly Gym Passes</a>
+      </div>
+      <ul class="mt-7 flex flex-wrap gap-2 text-[13px] sm:text-sm font-medium text-forest">
+        <li class="inline-flex items-center gap-1.5 rounded-full bg-leaf-tint px-3 py-1.5"><svg class="w-4 h-4 text-leaf-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Zero Mayonnaise</li>
+        <li class="inline-flex items-center gap-1.5 rounded-full bg-leaf-tint px-3 py-1.5"><svg class="w-4 h-4 text-leaf-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Exact Weighed Macros</li>
+        <li class="inline-flex items-center gap-1.5 rounded-full bg-leaf-tint px-3 py-1.5"><svg class="w-4 h-4 text-leaf-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gym Gate &amp; Home Delivery (Kolkata)</li>
+        <li class="inline-flex items-center gap-1.5 rounded-full bg-leaf-tint px-3 py-1.5"><svg class="w-4 h-4 text-leaf-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pay via Paytm / UPI</li>
+      </ul>
+    </div>
+
+    <!-- Hero visual card. To use a real photo, replace the <div data-bowl="muscle"> with
+         <img src="img/chicken-bowl.jpg" alt="Gondhoraj Chicken & Fruit Muscle Bowl" class="w-full aspect-square object-cover rounded-full"> -->
+    <div class="relative mx-auto w-full max-w-[460px]">
+      <div class="relative rounded-[32px] bg-white border border-sage shadow-lift p-5 sm:p-7">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600"><span class="dot"></span>Non-Veg</span>
+          <span class="text-xs font-semibold text-forest/70">Bestseller</span>
+        </div>
+        <div class="relative mt-3">
+          <svg aria-hidden="true" class="absolute inset-0 w-full h-full spin-slow text-sage" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 6"/></svg>
+          <div data-bowl="muscle" data-size="lg" class="relative p-4" role="img" aria-label="Illustration of the Gondhoraj Chicken and Fruit Muscle Bowl"></div>
+        </div>
+        <h2 class="font-display font-bold text-forest text-xl mt-2">Gondhoraj Chicken &amp; Fruit Muscle Bowl</h2>
+        <p class="text-sm text-ink/70 mt-1">150g chicken breast · pomegranate · apple · Kasundi Velvet</p>
+        <div class="mt-4 flex items-end justify-between">
+          <p class="font-display text-forest"><span class="text-3xl font-extrabold">₹160</span><span class="text-sm text-ink/60"> / bowl</span></p>
+          <button data-order="muscle" class="rounded-full bg-leaf-tint text-forest font-semibold text-sm px-4 h-10 hover:bg-leaf hover:text-white transition">Order this</button>
+        </div>
+      </div>
+      <div class="float absolute -left-3 sm:-left-8 top-24 rounded-2xl bg-forest text-white px-4 py-3 shadow-lift">
+        <p class="font-display text-2xl font-extrabold leading-none">48.7g</p>
+        <p class="text-[11px] uppercase tracking-wider text-white/75 mt-1">Protein</p>
+      </div>
+      <div class="float d2 absolute -right-2 sm:-right-6 top-48 rounded-2xl bg-white border border-sage px-4 py-3 shadow-lift">
+        <p class="font-display text-2xl font-extrabold leading-none text-forest">338</p>
+        <p class="text-[11px] uppercase tracking-wider text-ink/60 mt-1">kcal</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. MENU & MACROS ============ -->
+<section id="menu" class="py-16 sm:py-20 bg-white border-y border-sage">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="max-w-2xl">
+      <p class="text-sm font-bold uppercase tracking-[.14em] text-leaf-700">Menu &amp; Macros</p>
+      <h2 class="font-display font-extrabold text-forest text-3xl sm:text-4xl mt-2 tracking-tight">Three bowls. Every gram weighed.</h2>
+      <p class="mt-3 text-ink/75">Pick by goal: max protein, lean cut or vegetarian. Macros are calculated per bowl, sauce included.</p>
+    </div>
+
+    <div class="mt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="seg inline-flex gap-1 p-1 rounded-full bg-cream border border-sage w-fit" role="group" aria-label="Filter bowls">
+        <button data-filter="all" aria-pressed="true" class="rounded-full px-4 h-10 text-sm font-semibold text-forest transition">All Bowls</button>
+        <button data-filter="nonveg" aria-pressed="false" class="rounded-full px-4 h-10 text-sm font-semibold text-forest transition"><span class="sm:hidden">Non-Veg</span><span class="hidden sm:inline">High-Protein Non-Veg</span></button>
+        <button data-filter="veg" aria-pressed="false" class="rounded-full px-4 h-10 text-sm font-semibold text-forest transition"><span class="sm:hidden">100% Veg</span><span class="hidden sm:inline">100% Vegetarian</span></button>
+      </div>
+      <div class="seg inline-flex gap-1 p-1 rounded-full bg-cream border border-sage w-fit" role="group" aria-label="Price mode">
+        <button data-price="single" aria-pressed="true" class="rounded-full px-4 h-10 text-sm font-semibold text-forest transition">Single Bowl</button>
+        <button data-price="pass" aria-pressed="false" class="rounded-full px-4 h-10 text-sm font-semibold text-forest transition">6-Day Pass Price</button>
+      </div>
+    </div>
+
+    <div id="bowlGrid" class="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    <p class="mt-5 text-xs text-ink/55">Macros are per bowl and based on raw weights before cooking. Small variation (±5%) is natural for fresh produce.</p>
+  </div>
+</section>
+
+<!-- ============ 5. SIGNATURE DIFFERENCE ============ -->
+<section id="sauce" class="py-16 sm:py-20">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="max-w-2xl">
+      <p class="text-sm font-bold uppercase tracking-[.14em] text-leaf-700">The Signature Difference</p>
+      <h2 class="font-display font-extrabold text-forest text-3xl sm:text-4xl mt-2 tracking-tight">Not bland boiled diet food.</h2>
+      <p class="mt-3 text-ink/75">Two house-made Bengali touches turn clean macros into something you actually look forward to after leg day.</p>
+    </div>
+    <div class="mt-10 grid md:grid-cols-2 gap-5">
+      <article class="relative overflow-hidden rounded-3xl bg-forest text-white p-6 sm:p-8">
+        <div aria-hidden="true" class="absolute -right-16 -bottom-16 w-56 h-56 rounded-full bg-white/5"></div>
+        <div class="flex items-start gap-4">
+          <svg class="w-16 h-16 shrink-0" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="18" rx="22" ry="7" fill="#E8F5E9"/><path d="M10 18l4 34c.4 3 3 5 6 5h24c3 0 5.6-2 6-5l4-34" fill="#fff"/><ellipse cx="32" cy="18" rx="19" ry="5" fill="#F3E3A0"/><circle cx="26" cy="17" r="1.6" fill="#D97706"/><circle cx="36" cy="18" r="1.3" fill="#4CAF50"/><path d="M14 30h36" stroke="#4CAF50" stroke-width="3"/></svg>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-leaf">30ml tamper-sealed cup</p>
+            <h3 class="font-display text-2xl font-bold mt-1">Gondhoraj Kasundi Velvet Sauce</h3>
+          </div>
+        </div>
+        <p class="mt-5 text-white/85 leading-relaxed">Thick hung curd (<em>chakka doi</em>) whipped with authentic Bengali kasundi, fresh Gondhoraj lime zest and roasted garlic. Tangy, creamy, mustardy, with <strong class="text-white">zero refined oil and zero mayo</strong>.</p>
+        <ul class="mt-5 flex flex-wrap gap-2 text-sm">
+          <li class="rounded-full bg-white/10 px-3 py-1">Hung curd</li><li class="rounded-full bg-white/10 px-3 py-1">Bengali kasundi</li><li class="rounded-full bg-white/10 px-3 py-1">Gondhoraj zest</li><li class="rounded-full bg-white/10 px-3 py-1">Roasted garlic</li>
+        </ul>
+        <div class="mt-6 inline-flex items-center gap-4 rounded-2xl bg-white text-forest px-5 py-3">
+          <p><span class="font-display text-2xl font-extrabold">16</span> <span class="text-sm">kcal</span></p>
+          <span class="w-px h-8 bg-sage"></span>
+          <p><span class="font-display text-2xl font-extrabold">1.1g</span> <span class="text-sm">protein</span></p>
+        </div>
+      </article>
+      <article class="relative overflow-hidden rounded-3xl bg-white border border-sage shadow-card p-6 sm:p-8">
+        <div class="flex items-start gap-4">
+          <svg class="w-16 h-16 shrink-0" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30h48c0 14-10 24-24 24S8 44 8 30z" fill="#14452F"/><path d="M12 30c4-8 12-12 20-12s16 4 20 12" fill="#C2410C"/><g fill="#7C2D12"><circle cx="22" cy="26" r="1.5"/><circle cx="30" cy="23" r="1.3"/><circle cx="38" cy="25" r="1.6"/><circle cx="44" cy="28" r="1.2"/><circle cx="27" cy="28" r="1.1"/></g><g fill="#4CAF50"><ellipse cx="34" cy="27" rx="2.4" ry="1.1"/><ellipse cx="18" cy="29" rx="2" ry="1"/></g></svg>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-gold">Small-batch, dry-roasted</p>
+            <h3 class="font-display text-2xl font-bold text-forest mt-1">Signature Adda-Roast Bhaja Moshla</h3>
+          </div>
+        </div>
+        <p class="mt-5 text-ink/80 leading-relaxed">Our own roasted spice dust, made in small batches and sprinkled fresh on every bowl. The smoky, adda-style warmth of a Kolkata street-corner snack, without the oil.</p>
+        <ul class="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm">
+          <li class="rounded-xl bg-cream border border-sage px-3 py-2.5"><b class="block text-forest">Cumin</b><span class="text-ink/60 text-xs">jeera</span></li>
+          <li class="rounded-xl bg-cream border border-sage px-3 py-2.5"><b class="block text-forest">Coriander</b><span class="text-ink/60 text-xs">dhone</span></li>
+          <li class="rounded-xl bg-cream border border-sage px-3 py-2.5"><b class="block text-forest">Sweet fennel</b><span class="text-ink/60 text-xs">mouri</span></li>
+          <li class="rounded-xl bg-cream border border-sage px-3 py-2.5"><b class="block text-forest">Kashmiri chili</b><span class="text-ink/60 text-xs">colour, mild heat</span></li>
+          <li class="rounded-xl bg-cream border border-sage px-3 py-2.5"><b class="block text-forest">Black pepper</b><span class="text-ink/60 text-xs">golmorich</span></li>
+          <li class="rounded-xl bg-cream border border-sage px-3 py-2.5"><b class="block text-forest">Dried mint</b><span class="text-ink/60 text-xs">pudina</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. PASSES ============ -->
+<!-- PASS PRICES: the 12-Day and 24-Day per-bowl rates are placeholders. Change them in
+     the CONFIG block at the bottom of this file (BOWLS -> rates). -->
+<section id="passes" class="py-16 sm:py-20 bg-white border-y border-sage">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="max-w-2xl">
+      <p class="text-sm font-bold uppercase tracking-[.14em] text-leaf-700">Weekly &amp; Monthly Gym Passes</p>
+      <h2 class="font-display font-extrabold text-forest text-3xl sm:text-4xl mt-2 tracking-tight">Lock in your bowls. Save every day.</h2>
+      <p class="mt-3 text-ink/75">Mon–Sat delivery. Choose any bowl for the pass; the price per bowl drops the longer you commit.</p>
+    </div>
+    <div id="passGrid" class="mt-10 grid md:grid-cols-3 gap-5 items-stretch"></div>
+    <div class="mt-6 rounded-2xl bg-leaf-tint border border-sage p-5 flex flex-col sm:flex-row gap-4 sm:items-center">
+      <span class="w-11 h-11 rounded-full bg-forest text-white grid place-items-center shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg></span>
+      <p class="text-forest"><strong>4-Hour Easy Meal-Pause Policy.</strong> <span class="text-ink/80">Skipping the gym? Message us on WhatsApp at least 4 hours before your slot and that day's bowl moves to your next delivery day. No bowl wasted.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. HOW IT WORKS ============ -->
+<section id="how" class="py-16 sm:py-20">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="max-w-2xl">
+      <p class="text-sm font-bold uppercase tracking-[.14em] text-leaf-700">How It Works</p>
+      <h2 class="font-display font-extrabold text-forest text-3xl sm:text-4xl mt-2 tracking-tight">From WhatsApp to your gym gate.</h2>
+    </div>
+    <ol class="mt-10 grid md:grid-cols-3 gap-5 relative">
+      <li class="relative rounded-3xl bg-white border border-sage shadow-card p-6">
+        <span class="font-display text-5xl font-extrabold text-leaf-tint absolute right-5 top-3" aria-hidden="true">01</span>
+        <span class="w-12 h-12 rounded-2xl bg-leaf-tint text-forest grid place-items-center"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 8 0 0 1-18 0z"/><path d="M12 10c0-3.5 2.5-6 6-6 0 3.5-2.5 6-6 6z"/></svg></span>
+        <h3 class="font-display text-xl font-bold text-forest mt-4">Pick your bowl &amp; slot</h3>
+        <p class="text-ink/75 mt-2 text-[15px]">Choose a bowl and delivery slot <strong>at least 2 hours before</strong> your workout.</p>
+      </li>
+      <li class="relative rounded-3xl bg-white border border-sage shadow-card p-6">
+        <span class="font-display text-5xl font-extrabold text-leaf-tint absolute right-5 top-3" aria-hidden="true">02</span>
+        <span class="w-12 h-12 rounded-2xl bg-leaf-tint text-forest grid place-items-center"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg></span>
+        <h3 class="font-display text-xl font-bold text-forest mt-4">Pay &amp; confirm</h3>
+        <p class="text-ink/75 mt-2 text-[15px]">Pay via Paytm / UPI, then tap confirm to send your order on WhatsApp.</p>
+      </li>
+      <li class="relative rounded-3xl bg-white border border-sage shadow-card p-6">
+        <span class="font-display text-5xl font-extrabold text-leaf-tint absolute right-5 top-3" aria-hidden="true">03</span>
+        <span class="w-12 h-12 rounded-2xl bg-leaf-tint text-forest grid place-items-center"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
+        <h3 class="font-display text-xl font-bold text-forest mt-4">Fresh bowl delivered</h3>
+        <p class="text-ink/75 mt-2 text-[15px]">Freshly weighed &amp; sealed, dropped at your gym gate or your doorstep.</p>
+      </li>
+    </ol>
+    <div class="mt-6 grid sm:grid-cols-2 gap-4">
+      <div class="rounded-2xl border border-sage bg-white p-5 flex items-center gap-4">
+        <span class="w-11 h-11 rounded-full bg-[#FEF3C7] text-gold grid place-items-center shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+        <div><p class="font-display font-bold text-forest text-lg">Morning Gym Slot</p><p class="text-ink/70">8:30 AM – 10:30 AM</p></div>
+      </div>
+      <div class="rounded-2xl border border-sage bg-white p-5 flex items-center gap-4">
+        <span class="w-11 h-11 rounded-full bg-leaf-tint text-forest grid place-items-center shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span>
+        <div><p class="font-display font-bold text-forest text-lg">Evening Gym Slot</p><p class="text-ink/70">6:30 PM – 9:00 PM</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. SOCIAL PROOF ============ -->
+<section class="py-16 sm:py-20 bg-white border-y border-sage">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="max-w-2xl">
+      <p class="text-sm font-bold uppercase tracking-[.14em] text-leaf-700">Find us around Kolkata</p>
+      <h2 class="font-display font-extrabold text-forest text-3xl sm:text-4xl mt-2 tracking-tight">Loved by local lifters.</h2>
+    </div>
+    <div class="mt-10 grid md:grid-cols-3 gap-5">
+      <!-- GOOGLE BUSINESS PROFILE: link comes from CONFIG.mapsUrl. Update the rating text once you have reviews. -->
+      <a data-link="maps" href="#" target="_blank" rel="noopener" class="group rounded-3xl border border-sage bg-cream p-6 hover:shadow-lift transition">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-full bg-white border border-sage grid place-items-center"><svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg></span>
+          <div><p class="font-semibold text-forest">Google Business Profile</p><p class="text-sm text-ink/60">FityFeed, Kolkata</p></div>
+        </div>
+        <p class="mt-5 flex items-center gap-2"><span class="font-display text-4xl font-extrabold text-forest">5.0</span><span class="text-gold text-xl tracking-wider" aria-label="5 out of 5 stars">★★★★★</span></p>
+        <p class="text-sm text-ink/60 mt-1">Rating placeholder: update once reviews come in</p>
+        <p class="mt-5 font-semibold text-forest inline-flex items-center gap-1.5 group-hover:text-leaf-700">View on Google Maps <span aria-hidden="true">→</span></p>
+      </a>
+      <!-- INSTAGRAM: link comes from CONFIG.instagramUrl -->
+      <a data-link="instagram" href="#" target="_blank" rel="noopener" class="group rounded-3xl border border-sage bg-cream p-6 hover:shadow-lift transition">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-full grid place-items-center text-white" style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+          <div><p class="font-semibold text-forest">Instagram</p><p class="text-sm text-ink/60">@fityfeed</p></div>
+        </div>
+        <p class="mt-5 text-ink/80">Daily bowl drops, macro breakdowns and behind-the-scenes from the kitchen.</p>
+        <p class="mt-5 font-semibold text-forest inline-flex items-center gap-1.5 group-hover:text-leaf-700">Follow @fityfeed <span aria-hidden="true">→</span></p>
+      </a>
+      <!-- FACEBOOK: link comes from CONFIG.facebookUrl -->
+      <a data-link="facebook" href="#" target="_blank" rel="noopener" class="group rounded-3xl border border-sage bg-cream p-6 hover:shadow-lift transition">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-full grid place-items-center bg-[#1877F2] text-white"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7H17l.5-4h-4V8.8c0-.5.3-.8.5-.8z"/></svg></span>
+          <div><p class="font-semibold text-forest">Facebook</p><p class="text-sm text-ink/60">FityFeed Kolkata</p></div>
+        </div>
+        <p class="mt-5 text-ink/80">Offers for gym groups, new bowl launches and community updates.</p>
+        <p class="mt-5 font-semibold text-forest inline-flex items-center gap-1.5 group-hover:text-leaf-700">Like our page <span aria-hidden="true">→</span></p>
+      </a>
+    </div>
+    <div class="mt-6 rounded-2xl bg-forest text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+      <p class="flex items-center gap-3"><svg class="w-8 h-8 shrink-0 text-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4" stroke-linecap="round"/></svg>
+        <span><strong>FityFeed Android &amp; iOS App</strong> with 1-Tap Meal Pause: <span class="text-white/80">Launching Soon for Subscribers!</span></span></p>
+      <span class="rounded-full bg-leaf text-white text-xs font-bold uppercase tracking-wider px-3 py-1 w-fit">Coming soon</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. FAQ ============ -->
+<section id="faq" class="py-16 sm:py-20">
+  <div class="max-w-3xl mx-auto px-4">
+    <p class="text-sm font-bold uppercase tracking-[.14em] text-leaf-700">FAQ</p>
+    <h2 class="font-display font-extrabold text-forest text-3xl sm:text-4xl mt-2 tracking-tight">Good questions, quick answers.</h2>
+    <div class="mt-8 grid gap-3">
+      <details class="group rounded-2xl bg-white border border-sage p-5" open>
+        <summary class="flex items-center justify-between gap-4 font-semibold text-forest">How long does a bowl stay fresh?<span class="chev transition text-2xl leading-none text-leaf-700" aria-hidden="true">+</span></summary>
+        <p class="mt-3 text-ink/75">Bowls are made fresh for each slot with no preservatives. They're best eaten within <strong>3–4 hours</strong> of delivery. Keep the sauce cup sealed until you're ready to eat, and refrigerate if you're holding it longer.</p>
+      </details>
+      <details class="group rounded-2xl bg-white border border-sage p-5">
+        <summary class="flex items-center justify-between gap-4 font-semibold text-forest">Is the vegetarian bowl prepared separately?<span class="chev transition text-2xl leading-none text-leaf-700" aria-hidden="true">+</span></summary>
+        <p class="mt-3 text-ink/75">Yes. Veg and non-veg bowls are prepped with <strong>separate boards, knives and containers</strong>, and the Adda-Roast Paneer &amp; Soya bowl is packed before any chicken is handled.</p>
+      </details>
+      <details class="group rounded-2xl bg-white border border-sage p-5">
+        <summary class="flex items-center justify-between gap-4 font-semibold text-forest">Do I need to pay in advance?<span class="chev transition text-2xl leading-none text-leaf-700" aria-hidden="true">+</span></summary>
+        <p class="mt-3 text-ink/75">Yes. All orders and passes are <strong>prepaid via Paytm / UPI</strong>. Send your payment screenshot with your WhatsApp order and we'll confirm your slot. We cook to order, so there's no cash on delivery.</p>
+      </details>
+      <details class="group rounded-2xl bg-white border border-sage p-5">
+        <summary class="flex items-center justify-between gap-4 font-semibold text-forest">How do I pause a meal on my pass?<span class="chev transition text-2xl leading-none text-leaf-700" aria-hidden="true">+</span></summary>
+        <p class="mt-3 text-ink/75">Message us on WhatsApp <strong>at least 4 hours before</strong> your delivery slot. The bowl moves to your next delivery day (Mon–Sat). Pauses after the cutoff can't be accepted because your bowl is already being prepped.</p>
+      </details>
+      <details class="group rounded-2xl bg-white border border-sage p-5">
+        <summary class="flex items-center justify-between gap-4 font-semibold text-forest">Which areas of Kolkata do you deliver to?<span class="chev transition text-2xl leading-none text-leaf-700" aria-hidden="true">+</span></summary>
+        <!-- SERVICE AREA: replace with your actual delivery neighbourhoods -->
+        <p class="mt-3 text-ink/75">We deliver to partner gyms and homes across our Kolkata service area. Message us your gym name or landmark on WhatsApp and we'll confirm it before you pay.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-forest-800 text-white/80">
+  <div class="max-w-6xl mx-auto px-4 py-12 grid gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
+    <div>
+      <span class="inline-block rounded-2xl bg-white px-3 py-2"><img src="img/fityfeed-logo.png" alt="FityFeed" width="148" height="60" class="h-9 w-auto"></span>
+      <p class="mt-4 text-sm max-w-sm">Fresh Macros, Kolkata Flavour. Homemade post-workout protein bowls, delivered to gym gates and homes across Kolkata.</p>
+      <div class="mt-5 flex flex-wrap gap-2 text-xs font-semibold">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] text-white px-3 py-1.5">WhatsApp orders</span>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-white text-[#00BAF2] px-3 py-1.5"><b class="text-[#002E6E]">Pay</b>tm / UPI</span>
+      </div>
+    </div>
+    <div>
+      <p class="font-display font-bold text-white">Explore</p>
+      <ul class="mt-3 grid gap-2 text-sm">
+        <li><a class="hover:text-leaf" href="#menu">Menu &amp; Macros</a></li>
+        <li><a class="hover:text-leaf" href="#passes">Weekly Passes</a></li>
+        <li><a class="hover:text-leaf" href="#how">How It Works</a></li>
+        <li><a class="hover:text-leaf" href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-display font-bold text-white">Connect</p>
+      <ul class="mt-3 grid gap-2 text-sm">
+        <li><a class="hover:text-leaf" data-wa="greet" href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a class="hover:text-leaf" data-link="instagram" href="#" target="_blank" rel="noopener">Instagram @fityfeed</a></li>
+        <li><a class="hover:text-leaf" data-link="facebook" href="#" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a class="hover:text-leaf" data-link="maps" href="#" target="_blank" rel="noopener">Google Maps</a></li>
+      </ul>
+      <p class="mt-4 text-sm"><span class="text-white">Service area:</span> Kolkata, West Bengal (gym gate &amp; home delivery)</p>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col md:flex-row gap-2 justify-between text-xs text-white/60">
+      <!-- COMPLIANCE: replace the bracketed text with your FSSAI and Trade License numbers once approved -->
+      <p>FSSAI Reg. No.: <span class="text-white/85">[Applied / Enter Number]</span> &nbsp;·&nbsp; Trade License No.: <span class="text-white/85">[Applied / Enter Number]</span></p>
+      <p>© <span id="yr">2026</span> FityFeed, Kolkata. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile sticky order bar -->
+<div id="mbar" class="md:hidden fixed inset-x-0 bottom-0 z-30 p-3 pb-[max(12px,env(safe-area-inset-bottom))] bg-gradient-to-t from-cream via-cream/95 to-cream/0 translate-y-full transition-transform duration-300">
+  <button data-order="muscle" class="w-full h-[52px] rounded-full bg-forest text-white font-semibold shadow-lift">Order a Bowl · from ₹145</button>
+</div>
+
+<!-- ============ 4. QUICK-ORDER MODAL ============ -->
+<dialog id="orderDlg" class="w-full max-w-lg m-0 sm:m-auto mt-auto sm:mt-auto p-0 rounded-t-3xl sm:rounded-3xl bg-white text-ink shadow-lift max-h-[92dvh]" aria-labelledby="dlgTitle">
+  <form id="orderForm" method="dialog" class="flex flex-col max-h-[92dvh]" novalidate>
+    <div class="flex items-center justify-between px-5 pt-5 pb-3 border-b border-sage">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-leaf-700">Quick order</p>
+        <h2 id="dlgTitle" class="font-display text-xl font-bold text-forest">Build your order</h2>
+      </div>
+      <button type="button" id="dlgClose" class="w-10 h-10 rounded-full bg-cream border border-sage grid place-items-center text-forest" aria-label="Close">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="overflow-y-auto px-5 py-4 grid gap-5">
+      <fieldset>
+        <legend class="text-sm font-semibold text-forest mb-2">1. Bowl</legend>
+        <div id="fBowl" class="grid gap-2"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="text-sm font-semibold text-forest mb-2">2. Quantity / plan</legend>
+        <div id="fQty" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="text-sm font-semibold text-forest mb-2">3. Delivery slot</legend>
+        <div class="grid sm:grid-cols-2 gap-2">
+          <label class="chip"><input class="sr-only" type="radio" name="slot" value="Morning Gym Slot (8:30 AM – 10:30 AM)" checked><span class="block rounded-xl border border-sage px-3 py-2.5 text-sm"><b class="block">Morning</b>8:30 AM – 10:30 AM</span></label>
+          <label class="chip"><input class="sr-only" type="radio" name="slot" value="Evening Gym Slot (6:30 PM – 9:00 PM)"><span class="block rounded-xl border border-sage px-3 py-2.5 text-sm"><b class="block">Evening</b>6:30 PM – 9:00 PM</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="text-sm font-semibold text-forest mb-2">4. Drop type</legend>
+        <div class="grid sm:grid-cols-2 gap-2">
+          <label class="chip"><input class="sr-only" type="radio" name="drop" value="Gym Reception / Gate Drop" checked><span class="block rounded-xl border border-sage px-3 py-2.5 text-sm"><b class="block">Gym drop</b>Reception / gate</span></label>
+          <label class="chip"><input class="sr-only" type="radio" name="drop" value="Home / Office Delivery"><span class="block rounded-xl border border-sage px-3 py-2.5 text-sm"><b class="block">Home / Office</b>Doorstep delivery</span></label>
+        </div>
+      </fieldset>
+
+      <div class="grid sm:grid-cols-2 gap-3">
+        <label class="grid gap-1.5 text-sm font-semibold text-forest">Your name
+          <input name="name" required autocomplete="name" class="h-11 rounded-xl border border-sage bg-cream px-3 font-normal text-ink focus:outline-none focus:ring-2 focus:ring-leaf" placeholder="e.g. Arjun Sen">
+        </label>
+        <label class="grid gap-1.5 text-sm font-semibold text-forest"><span id="locLbl">Gym name / landmark</span>
+          <input name="loc" required class="h-11 rounded-xl border border-sage bg-cream px-3 font-normal text-ink focus:outline-none focus:ring-2 focus:ring-leaf" placeholder="e.g. Gold's Gym, Salt Lake">
+        </label>
+      </div>
+      <p id="fErr" class="hidden -mt-2 text-sm text-red-600" role="alert">Please add your name and gym / landmark.</p>
+
+      <!-- PAYTM / UPI BOX -->
+      <div class="rounded-2xl border border-sage bg-cream p-4">
+        <div class="flex items-center justify-between">
+          <p class="text-sm font-semibold text-forest">5. Pay via Paytm / UPI</p>
+          <p class="font-display text-forest"><span class="text-xs text-ink/60 font-sans">Total </span><span id="fTotal" class="text-2xl font-extrabold">₹160</span></p>
+        </div>
+        <p id="fBreak" class="text-xs text-ink/60 text-right -mt-0.5">1 × ₹160</p>
+        <div class="mt-3 flex gap-4 items-center">
+          <!-- PAYTM QR: replace this placeholder <div> with your real QR image, e.g.
+               <img src="img/paytm-qr.png" alt="FityFeed Paytm QR code" class="w-28 h-28 rounded-xl border border-sage bg-white p-1.5"> -->
+          <div class="w-28 h-28 rounded-xl border border-sage bg-white p-2 shrink-0 relative" aria-label="Paytm QR code placeholder">
+            <svg viewBox="0 0 21 21" class="w-full h-full text-forest/80" shape-rendering="crispEdges" aria-hidden="true" id="qrPh"></svg>
+            <span class="absolute inset-x-0 bottom-1 mx-auto w-fit rounded bg-gold text-white text-[9px] font-bold px-1">QR PLACEHOLDER</span>
+          </div>
+          <div class="min-w-0 grid gap-2">
+            <p class="text-xs text-ink/65">Scan with any UPI app, or pay to:</p>
+            <div class="flex items-center gap-2">
+              <code id="upiId" class="text-sm font-semibold text-forest bg-white border border-sage rounded-lg px-2 py-1.5 truncate">fityfeed@paytm</code>
+              <button type="button" id="copyUpi" class="shrink-0 rounded-lg bg-forest text-white text-xs font-semibold px-2.5 h-8">Copy UPI ID</button>
+            </div>
+            <a id="upiPay" href="#" class="md:hidden text-xs font-semibold text-leaf-700 underline underline-offset-2">Open UPI app to pay ₹160</a>
+          </div>
+        </div>
+        <p class="mt-3 text-xs text-ink/60">After paying, attach the payment screenshot in WhatsApp so we can confirm your slot.</p>
+      </div>
+    </div>
+
+    <div class="px-5 py-4 border-t border-sage bg-white rounded-b-3xl">
+      <button type="submit" class="w-full h-[52px] rounded-full bg-[#1FA855] hover:bg-[#178a45] text-white font-semibold inline-flex items-center justify-center gap-2 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>
+        Confirm &amp; Send Order on WhatsApp
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-24 z-50 rounded-full bg-forest text-white text-sm font-semibold px-4 py-2 shadow-lift opacity-0 pointer-events-none transition-opacity" role="status"></div>
+
+<script>
+/* =====================================================================
+   FITYFEED CONFIG: paste your real details here
+   ===================================================================== */
+const CONFIG = {
+  // WhatsApp number: country code + number, digits only (e.g. 919830012345)
+  whatsappNumber: '91XXXXXXXXXX',
+  // UPI ID shown in the payment box (also used for the "Open UPI app" link)
+  upiId: 'fityfeed@paytm',
+  upiName: 'FityFeed',
+  // Google Maps / Business Profile link
+  mapsUrl: 'https://maps.google.com/?q=FityFeed+Kolkata',
+  // Social links
+  instagramUrl: 'https://www.instagram.com/fityfeed/',
+  facebookUrl: 'https://www.facebook.com/Fityfeed/'
+};
+
+// Bowls. rates = price per bowl: single order, then 6-, 12- and 24-day passes.
+// NOTE: the 12-day and 24-day rates are placeholders. Change them to your final prices.
+const BOWLS = [
+  { id:'muscle', name:'Gondhoraj Chicken & Fruit Muscle Bowl', short:'Chicken & Fruit Muscle', veg:false, tag:'Max protein',
+    desc:'150g grilled / boiled chicken breast, cucumber, bell peppers, pomegranate (bedana), crisp apple, Adda-Roast Bhaja Moshla + Gondhoraj Kasundi Velvet cup.',
+    m:{p:48.7,k:338,c:18.8,f:7.2}, rates:{single:160,p6:140,p12:135,p24:130} },
+  { id:'shred', name:'Kolkata Fat-Loss Shred Bowl', short:'Fat-Loss Shred', veg:false, tag:'Lean cut',
+    desc:'120g steamed shredded chicken, high-volume cucumber, lettuce, deseeded tomato, papaya / pineapple, mint-coriander chutney.',
+    m:{p:39.0,k:254,c:12.2,f:4.8}, rates:{single:145,p6:130,p12:125,p24:120} },
+  { id:'veg', name:'Adda-Roast Paneer & Soya Veg Bowl', short:'Paneer & Soya Veg', veg:true, tag:'Pure veg',
+    desc:'70g seared low-fat paneer, 135g boiled soya chunks, boiled kabuli chana, crunchy salad, pomegranate & apple + Gondhoraj Kasundi Velvet cup.',
+    m:{p:43.0,k:491,c:44.0,f:15.8}, rates:{single:145,p6:125,p12:120,p24:115} }
+];
+const PLANS = [
+  { id:'q1',  label:'1 bowl',          n:1,  rate:'single' },
+  { id:'q2',  label:'2 bowls',         n:2,  rate:'single' },
+  { id:'p6',  label:'6-Day Pass',      n:6,  rate:'p6',  pass:'6-Day Trial Pass' },
+  { id:'p12', label:'12-Day Pass',     n:12, rate:'p12', pass:'12-Day Bi-Weekly Pass' },
+  { id:'p24', label:'24-Day Pass',     n:24, rate:'p24', pass:'24-Day Monthly Transformation Pass' }
+];
+/* ===================================================================== */
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+const waLink=t=>`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(t)}`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Links from config ---------- */
+$$('[data-wa="greet"]').forEach(a=>a.href=waLink('Hi FityFeed! I would like to order a protein bowl. Please share today\'s availability.'));
+$$('[data-link="maps"]').forEach(a=>a.href=CONFIG.mapsUrl);
+$$('[data-link="instagram"]').forEach(a=>a.href=CONFIG.instagramUrl);
+$$('[data-link="facebook"]').forEach(a=>a.href=CONFIG.facebookUrl);
+$('#upiId').textContent=CONFIG.upiId;
+$('#yr').textContent=new Date().getFullYear();
+
+/* ---------- Bowl illustrations (top-down SVG, swap for photos later) ---------- */
+function rng(seed){let s=seed;return()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>14)>>>0)/4294967296))}
+const ING={
+  chicken:(r,x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-9" y="-6" width="18" height="12" rx="5" fill="#E9C38C"/><path d="M-6 -2h12M-6 2h10" stroke="#C99555" stroke-width="1.3" stroke-linecap="round"/></g>`,
+  shred:(r,x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-10 0q5 -5 10 0t10 0" stroke="#EBCB98" stroke-width="5" fill="none" stroke-linecap="round"/></g>`,
+  cucumber:(r,x,y)=>`<circle cx="${x}" cy="${y}" r="7.5" fill="#3F8F3A"/><circle cx="${x}" cy="${y}" r="6" fill="#CDEBB0"/><circle cx="${x}" cy="${y}" r="2.2" fill="#A9D98A"/>`,
+  pom:(r,x,y)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#B8172C"/><circle cx="${x-.8}" cy="${y-.8}" r=".8" fill="#FF8A99"/>`,
+  apple:(r,x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-8 3a8 8 0 0 1 16 0z" fill="#FFF4CF"/><path d="M-8 3a8 8 0 0 1 16 0" fill="none" stroke="#D63B3B" stroke-width="1.8"/></g>`,
+  pepper:(r,x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-7 0q7 -6 14 0" stroke="${r()>.5?'#E5484D':'#F5B700'}" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>`,
+  lettuce:(r,x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-12 0q4 -10 12 -8q9 -2 12 8q-6 6 -12 4q-7 2 -12 -4z" fill="#7BC65A"/><path d="M-8 0h16" stroke="#5DA83F" stroke-width="1"/></g>`,
+  tomato:(r,x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="#E5484D"/><circle cx="${x}" cy="${y}" r="3.6" fill="#F47B7E"/>`,
+  papaya:(r,x,y,a)=>`<rect x="${x-5}" y="${y-5}" width="10" height="10" rx="2" fill="#F59E0B" transform="rotate(${a} ${x} ${y})"/>`,
+  paneer:(r,x,y,a)=>`<g transform="rotate(${a} ${x} ${y})"><rect x="${x-6.5}" y="${y-6.5}" width="13" height="13" rx="2" fill="#FFFDF5" stroke="#E6D9B8"/><path d="M${x-6} ${y+3}h12" stroke="#D9A45B" stroke-width="2"/></g>`,
+  soya:(r,x,y)=>`<circle cx="${x}" cy="${y}" r="5.5" fill="#B9874E"/><circle cx="${x-1.5}" cy="${y-1.5}" r="1.6" fill="#D4A673"/>`,
+  chana:(r,x,y)=>`<circle cx="${x}" cy="${y}" r="3.8" fill="#E2B977"/><path d="M${x-2} ${y}q2 -2 4 0" stroke="#C99A56" fill="none"/>`,
+  herb:(r,x,y,a)=>`<ellipse cx="${x}" cy="${y}" rx="3.2" ry="1.5" fill="#2E7D32" transform="rotate(${a} ${x} ${y})"/>`
+};
+const RECIPE={
+  muscle:{seed:7, zones:[['chicken',11],['cucumber',6],['pepper',6],['apple',5]], dots:['pom',26], sauce:true},
+  shred:{seed:3, zones:[['lettuce',6],['shred',10],['cucumber',6],['tomato',5],['papaya',6]], dots:['herb',22], sauce:false},
+  veg:{seed:11, zones:[['paneer',7],['soya',9],['chana',10],['cucumber',4],['apple',3]], dots:['pom',20], sauce:true}
+};
+function bowlSVG(id){
+  const R=RECIPE[id], r=rng(R.seed); let out='';
+  // sectors: each ingredient gets a wedge of the bowl, pieces scattered inside it
+  const total=R.zones.reduce((s,z)=>s+z[1],0); let a0=-Math.PI/2+.3;
+  for(const [k,n] of R.zones){
+    const span=2*Math.PI*n/total;
+    for(let i=0;i<n;i++){
+      const a=a0+span*(.12+.76*r()), d=14+56*Math.sqrt(r());
+      out+=ING[k](r,(100+d*Math.cos(a)).toFixed(1),(100+d*Math.sin(a)).toFixed(1),Math.round(r()*180));
+    }
+    a0+=span;
+  }
+  for(let i=0;i<R.dots[1];i++){const a=r()*6.283,d=8+62*Math.sqrt(r());out+=ING[R.dots[0]](r,(100+d*Math.cos(a)).toFixed(1),(100+d*Math.sin(a)).toFixed(1),Math.round(r()*180));}
+  // moshla dust
+  for(let i=0;i<40;i++){const a=r()*6.283,d=70*Math.sqrt(r());out+=`<circle cx="${(100+d*Math.cos(a)).toFixed(1)}" cy="${(100+d*Math.sin(a)).toFixed(1)}" r=".9" fill="#B45309" opacity=".55"/>`;}
+  const sauce=R.sauce?`<g><circle cx="152" cy="152" r="21" fill="#fff" stroke="#E2ECE5" stroke-width="2"/><circle cx="152" cy="152" r="16" fill="#F1DE8E"/><path d="M141 149q5 -6 11 -2t11 -1" stroke="#E7C65A" stroke-width="2" fill="none"/><circle cx="147" cy="156" r="1.4" fill="#4CAF50"/></g>`:
+    `<g><circle cx="152" cy="152" r="21" fill="#fff" stroke="#E2ECE5" stroke-width="2"/><circle cx="152" cy="152" r="16" fill="#6BBF59"/><circle cx="148" cy="149" r="2" fill="#A7DB8F"/></g>`;
+  return `<svg viewBox="0 0 200 200" class="w-full h-auto drop-shadow-xl"><defs><radialGradient id="g${id}" cx="50%" cy="45%"><stop offset="0" stop-color="#F7FBF4"/><stop offset="1" stop-color="#E3EEDD"/></radialGradient></defs>
+    <circle cx="100" cy="104" r="92" fill="#0F3624" opacity=".12"/><circle cx="100" cy="100" r="92" fill="#14452F"/><circle cx="100" cy="100" r="84" fill="url(#g${id})"/>${out}${sauce}</svg>`;
+}
+function paintBowls(){ $$('[data-bowl]').forEach(el=>{ if(!el.dataset.done){el.innerHTML=bowlSVG(el.dataset.bowl);el.dataset.done=1;} }); }
+
+/* ---------- Menu cards ---------- */
+let priceMode='single', filter='all';
+function macro(v,l,strong){return `<div class="rounded-xl ${strong?'bg-forest text-white':'bg-leaf-tint text-forest'} px-2 py-2 text-center"><p class="font-display font-extrabold text-lg leading-none">${v}</p><p class="text-[10px] uppercase tracking-wider mt-1 ${strong?'text-white/75':'text-forest/70'}">${l}</p></div>`;}
+function renderBowls(){
+  $('#bowlGrid').innerHTML=BOWLS.map(b=>{
+    const price=priceMode==='single'?b.rates.single:b.rates.p6;
+    return `<article data-veg="${b.veg}" class="bowl-card flex flex-col rounded-3xl bg-cream border border-sage p-5 hover:shadow-lift hover:-translate-y-0.5 transition">
+      <div class="flex items-center justify-between">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold ${b.veg?'text-green-700':'text-red-600'}"><span class="dot"></span>${b.veg?'Veg':'Non-Veg'}</span>
+        <span class="text-xs font-semibold rounded-full bg-white border border-sage px-2.5 py-1 text-forest">${b.tag}</span>
+      </div>
+      <div data-bowl="${b.id}" class="mx-auto w-48 sm:w-52 my-4" role="img" aria-label="Illustration of the ${esc(b.name)}"></div>
+      <h3 class="font-display text-xl font-bold text-forest leading-snug">${esc(b.name)}</h3>
+      <p class="text-sm text-ink/70 mt-2 leading-relaxed">${esc(b.desc)}</p>
+      <div class="grid grid-cols-4 gap-1.5 mt-4">${macro(b.m.p.toFixed(1)+'g','Protein',1)}${macro(b.m.k,'kcal')}${macro(b.m.c.toFixed(1)+'g','Carbs')}${macro(b.m.f.toFixed(1)+'g','Fat')}</div>
+      <div class="mt-auto pt-5 flex items-center justify-between gap-3">
+        <p class="font-display text-forest"><span class="text-3xl font-extrabold">${inr(price)}</span><span class="text-sm text-ink/60">${priceMode==='single'?' / bowl':'/bowl · 6-day pass'}</span>
+        ${priceMode==='pass'?`<span class="block text-xs font-sans text-leaf-700 font-semibold">Save ${inr(b.rates.single-b.rates.p6)} per bowl</span>`:''}</p>
+        <button data-order="${b.id}" data-plan="${priceMode==='pass'?'p6':'q1'}" class="shrink-0 rounded-full bg-forest text-white font-semibold text-sm px-4 h-11 hover:bg-forest-600 transition">Order This Bowl</button>
+      </div>
+    </article>`;}).join('');
+  applyFilter(); paintBowls();
+}
+function applyFilter(){ $$('.bowl-card').forEach(c=>{const v=c.dataset.veg==='true';c.classList.toggle('card-hide',filter==='veg'?!v:filter==='nonveg'?v:false);}); }
+function segInit(attr,cb){ $$(`[${attr}]`).forEach(b=>b.addEventListener('click',()=>{ $$(`[${attr}]`).forEach(x=>x.setAttribute('aria-pressed',x===b)); cb(b.getAttribute(attr)); })); }
+segInit('data-filter',v=>{filter=v;applyFilter();});
+segInit('data-price',v=>{priceMode=v;renderBowls();});
+
+/* ---------- Passes ---------- */
+function renderPasses(){
+  const tiers=[
+    {plan:'p6',  name:'6-Day Trial Pass', sub:'1 week · Mon–Sat', perks:['Try any bowl for a week','Pick morning or evening slot','4-hour WhatsApp meal pause']},
+    {plan:'p12', name:'12-Day Bi-Weekly Pass', sub:'2 weeks · Mon–Sat', perks:['Lower per-bowl price','Priority gym-slot drops','4-hour WhatsApp meal pause','Switch bowls any day'], best:true},
+    {plan:'p24', name:'24-Day Monthly Transformation Pass', sub:'4 weeks · Mon–Sat', perks:['Lowest per-bowl price','Priority gym-slot drops','4-hour WhatsApp meal pause','Switch bowls any day','Monthly macro check-in on WhatsApp']}
+  ];
+  $('#passGrid').innerHTML=tiers.map(t=>{
+    const from=Math.min(...BOWLS.map(b=>b.rates[t.plan]));
+    const maxSave=Math.max(...BOWLS.map(b=>b.rates.single-b.rates[t.plan]));
+    return `<article class="relative flex flex-col rounded-3xl p-6 ${t.best?'bg-forest text-white shadow-lift md:-my-3 md:py-9':'bg-cream border border-sage'}">
+      ${t.best?'<span class="absolute -top-3 left-6 rounded-full bg-gold text-white text-xs font-bold uppercase tracking-wider px-3 py-1">Best Value Pass</span>':''}
+      <h3 class="font-display text-xl font-bold ${t.best?'':'text-forest'}">${t.name}</h3>
+      <p class="text-sm ${t.best?'text-white/70':'text-ink/60'}">${t.sub}</p>
+      <p class="mt-5 font-display"><span class="text-sm ${t.best?'text-white/70':'text-ink/60'}">from </span><span class="text-4xl font-extrabold">${inr(from)}</span><span class="text-sm ${t.best?'text-white/70':'text-ink/60'}">/bowl</span></p>
+      <p class="mt-1 text-sm font-semibold ${t.best?'text-leaf':'text-leaf-700'}">Save up to ${inr(maxSave)} per bowl</p>
+      <ul class="mt-4 text-sm grid gap-1 rounded-2xl ${t.best?'bg-white/10':'bg-white border border-sage'} p-3">
+        ${BOWLS.map(b=>`<li class="flex justify-between gap-2"><span class="${t.best?'text-white/80':'text-ink/70'}">${b.short}</span><b>${inr(b.rates[t.plan]*PLANS.find(p=>p.id===t.plan).n)}</b></li>`).join('')}
+      </ul>
+      <ul class="mt-5 mb-6 grid gap-2 text-sm">${t.perks.map(p=>`<li class="flex gap-2"><svg class="w-5 h-5 shrink-0 ${t.best?'text-leaf':'text-leaf-700'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${p}</li>`).join('')}</ul>
+      <button data-order="muscle" data-plan="${t.plan}" class="mt-auto h-12 rounded-full font-semibold transition ${t.best?'bg-white text-forest hover:bg-leaf-tint':'bg-forest text-white hover:bg-forest-600'}">Get this pass</button>
+    </article>`;}).join('');
+}
+
+/* ---------- Order modal ---------- */
+const dlg=$('#orderDlg'), form=$('#orderForm');
+$('#fBowl').innerHTML=BOWLS.map(b=>`<label class="chip"><input class="sr-only" type="radio" name="bowl" value="${b.id}"><span class="flex items-center gap-3 rounded-xl border border-sage px-3 py-2.5 text-sm">
+  <span class="${b.veg?'text-green-700':'text-red-600'}"><span class="dot"></span></span><span class="flex-1"><b class="block leading-tight">${esc(b.name)}</b><span class="text-xs text-ink/60">${b.m.p.toFixed(1)}g protein · ${b.m.k} kcal</span></span></span></label>`).join('');
+$('#fQty').innerHTML=PLANS.map((p,i)=>`<label class="chip"><input class="sr-only" type="radio" name="plan" value="${p.id}" ${i?'':'checked'}><span class="block rounded-xl border border-sage px-3 py-2.5 text-sm text-center"><b class="block">${p.label}</b><span class="text-xs text-ink/60" data-pp="${p.id}"></span></span></label>`).join('');
+
+function current(){
+  const f=new FormData(form), b=BOWLS.find(x=>x.id===f.get('bowl'))||BOWLS[0], p=PLANS.find(x=>x.id===f.get('plan'))||PLANS[0];
+  const rate=b.rates[p.rate]; return {f,b,p,rate,total:rate*p.n};
+}
+function refresh(){
+  const {f,b,p,rate,total}=current();
+  PLANS.forEach(x=>{$(`[data-pp="${x.id}"]`).textContent=inr(b.rates[x.rate]*x.n);});
+  $('#fTotal').textContent=inr(total);
+  $('#fBreak').textContent=`${p.n} × ${inr(rate)}${p.pass?' (pass rate)':''}`;
+  const up=`upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.upiName)}&am=${total}&cu=INR&tn=${encodeURIComponent('FityFeed '+b.short)}`;
+  $('#upiPay').href=up; $('#upiPay').textContent=`Open UPI app to pay ${inr(total)}`;
+  const home=f.get('drop').startsWith('Home');
+  $('#locLbl').textContent=home?'Address / landmark':'Gym name / landmark';
+  form.loc.placeholder=home?'e.g. Flat 3B, near Golpark':'e.g. Gold\'s Gym, Salt Lake';
+}
+form.addEventListener('change',refresh);
+function openOrder(bowlId,planId){
+  form.querySelector(`[name=bowl][value="${bowlId||'muscle'}"]`).checked=true;
+  form.querySelector(`[name=plan][value="${planId||'q1'}"]`).checked=true;
+  $('#fErr').classList.add('hidden'); refresh();
+  try{dlg.showModal();}catch(e){dlg.setAttribute('open','');}
+  document.body.style.overflow='hidden';
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-order]'); if(t){e.preventDefault();openOrder(t.dataset.order,t.dataset.plan);}});
+$('#dlgClose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('close',()=>{document.body.style.overflow='';});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const {f,b,p,rate,total}=current();
+  const name=(f.get('name')||'').trim(), loc=(f.get('loc')||'').trim();
+  if(!name||!loc){$('#fErr').classList.remove('hidden');(name?form.loc:form.name).focus();return;}
+  const msg=[
+    'Hi FityFeed! New order:',
+    '',
+    `Bowl: ${b.name} (${b.veg?'Veg':'Non-Veg'})`,
+    `Plan: ${p.pass||p.label} (${p.n} x ${inr(rate)})`,
+    `Total: ${inr(total)}`,
+    `Slot: ${f.get('slot')}`,
+    `Drop: ${f.get('drop')}`,
+    `${f.get('drop').startsWith('Home')?'Address / landmark':'Gym / landmark'}: ${loc}`,
+    `Name: ${name}`,
+    '',
+    `Payment: paid via Paytm / UPI to ${CONFIG.upiId}. Screenshot attached.`
+  ].join('\n');
+  window.open(waLink(msg),'_blank','noopener');
+  dlg.close();
+});
+
+/* ---------- Copy UPI ---------- */
+function toast(t){const el=$('#toast');el.textContent=t;el.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.opacity=0,1800);}
+$('#copyUpi').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(CONFIG.upiId);}
+  catch(e){const r=document.createRange();r.selectNodeContents($('#upiId'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');}catch(_){}}
+  $('#copyUpi').textContent='Copied!'; toast('UPI ID copied: '+CONFIG.upiId);
+  setTimeout(()=>$('#copyUpi').textContent='Copy UPI ID',1800);
+});
+
+/* ---------- QR placeholder pattern ---------- */
+(function(){const r=rng(42);let s='';const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="currentColor"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="currentColor"/>`;
+  for(let y=0;y<21;y++)for(let x=0;x<21;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;if(r()>.55)s+=`<rect x="${x}" y="${y}" width="1" height="1" fill="currentColor"/>`;}
+  $('#qrPh').innerHTML=s+fin(0,0)+fin(14,0)+fin(0,14);})();
+
+/* ---------- Nav + mobile bar ---------- */
+$('#navBtn').addEventListener('click',()=>{const m=$('#mnav'),o=m.classList.toggle('hidden');$('#navBtn').setAttribute('aria-expanded',!o);});
+$$('#mnav a').forEach(a=>a.addEventListener('click',()=>{$('#mnav').classList.add('hidden');$('#navBtn').setAttribute('aria-expanded','false');}));
+const mbar=$('#mbar');addEventListener('scroll',()=>{mbar.style.transform=scrollY>520?'translateY(0)':'';},{passive:true});
+
+renderBowls(); renderPasses(); paintBowls();
+</script>
+</body>
+</html>
