@@ -3,14 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- ============ SEO & SOCIAL SHARING ============
+     IMPORTANT: once the site is live, replace every "https://YOUR-DOMAIN.com" below with
+     your real address (e.g. https://fityfeed.netlify.app). WhatsApp, Facebook, Instagram
+     and LinkedIn only show the preview image when og:image is a FULL https:// URL. -->
 <title>FityFeed | Homemade Post-Workout Protein Bowls in Kolkata</title>
-<meta name="description" content="FityFeed: fresh, weighed post-workout protein bowls in Kolkata. 39g to 48g protein per bowl, zero mayo, Gondhoraj Kasundi Velvet sauce. Gym gate and home delivery. Order on WhatsApp.">
-<meta name="theme-color" content="#14452F">
-<meta property="og:title" content="FityFeed | Fresh Macros, Kolkata Flavour">
-<meta property="og:description" content="Homemade post-workout protein bowls with 39g to 48g protein. Gym gate and home delivery across Kolkata.">
-<meta property="og:image" content="img/fityfeed-logo-full.png">
+<meta name="description" content="Fresh, weighed post-workout protein bowls in Kolkata. 39g–48g protein per bowl, zero mayo, Gondhoraj Kasundi Velvet sauce. Gym gate &amp; home delivery. Order on WhatsApp, pay via Paytm / UPI.">
+<meta name="keywords" content="protein bowl Kolkata, post workout meal Kolkata, high protein food Kolkata, gym meal delivery Kolkata, healthy food Kolkata, FityFeed">
+<meta name="author" content="FityFeed">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/">
+<meta name="geo.region" content="IN-WB">
+<meta name="geo.placename" content="Kolkata">
+
+<!-- Open Graph (WhatsApp, Facebook, Instagram, LinkedIn) -->
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 30h48a24 22 0 0 1-48 0z' fill='%2314452F'/%3E%3Cpath d='M33 28c0-12 9-20 21-20 0 12-9 20-21 20z' fill='%234CAF50'/%3E%3C/svg%3E">
+<meta property="og:site_name" content="FityFeed">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/">
+<meta property="og:title" content="FityFeed | Fresh Macros, Kolkata Flavour">
+<meta property="og:description" content="Homemade post-workout protein bowls with 39g–48g protein. Zero mayo. Gym gate &amp; home delivery across Kolkata. Order on WhatsApp.">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/img/og-image.jpg">
+<meta property="og:image:secure_url" content="https://YOUR-DOMAIN.com/img/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FityFeed protein bowl with 48.7g protein: post-workout protein bowls seasoned for Kolkata">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FityFeed | Fresh Macros, Kolkata Flavour">
+<meta name="twitter:description" content="Homemade post-workout protein bowls with 39g–48g protein. Gym gate &amp; home delivery across Kolkata.">
+<meta name="twitter:image" content="https://YOUR-DOMAIN.com/img/og-image.jpg">
+<meta name="twitter:image:alt" content="FityFeed protein bowl with 48.7g protein">
+
+<!-- Icons & mobile app look -->
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#14452F">
+<meta name="color-scheme" content="light only">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FityFeed">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<!-- Local business info for Google (update phone, address, links once final) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FoodEstablishment",
+  "name": "FityFeed",
+  "description": "Homemade post-workout protein bowls with gym gate and home delivery in Kolkata.",
+  "url": "https://YOUR-DOMAIN.com/",
+  "image": "https://YOUR-DOMAIN.com/img/og-image.jpg",
+  "logo": "https://YOUR-DOMAIN.com/img/fityfeed-logo-full.png",
+  "telephone": "+91XXXXXXXXXX",
+  "servesCuisine": ["Healthy", "High Protein", "Bengali"],
+  "priceRange": "₹₹",
+  "paymentAccepted": "UPI, Paytm",
+  "areaServed": { "@type": "City", "name": "Kolkata" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Kolkata", "addressRegion": "West Bengal", "addressCountry": "IN" },
+  "sameAs": ["https://www.instagram.com/fityfeed/", "https://www.facebook.com/Fityfeed/"]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -24,6 +83,8 @@ tailwind.config={theme:{extend:{
 </script>
 <style>
   html{scroll-behavior:smooth;scroll-padding-top:76px}
+  /* Safari ignores scroll-padding on some anchor jumps; scroll-margin keeps headings clear of the sticky nav */
+  section[id]{scroll-margin-top:72px}
   body{-webkit-tap-highlight-color:transparent}
   .dot{width:14px;height:14px;border:2px solid currentColor;border-radius:3px;display:inline-grid;place-items:center;flex:none}
   .dot::after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
@@ -33,7 +94,13 @@ tailwind.config={theme:{extend:{
   details>summary{list-style:none;cursor:pointer}
   details>summary::-webkit-details-marker{display:none}
   details[open] .chev{transform:rotate(45deg)}
-  dialog::backdrop{background:rgba(15,54,36,.55);backdrop-filter:blur(3px)}
+  dialog::backdrop{background:rgba(15,54,36,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .glass{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  /* iOS Safari zooms into inputs smaller than 16px, so keep form fields at 16px */
+  input,select,textarea{font-size:16px!important}
+  #orderDlg,#orderForm{max-height:92vh;max-height:92dvh}
+  #orderDlg{overscroll-behavior:contain}
+  #orderForm>.overflow-y-auto{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   dialog[open]{animation:sheet .28s cubic-bezier(.2,.8,.2,1)}
   @keyframes sheet{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
   .float{animation:bob 5s ease-in-out infinite}
@@ -41,7 +108,7 @@ tailwind.config={theme:{extend:{
   @keyframes bob{50%{transform:translateY(-8px)}}
   .spin-slow{animation:spin 60s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .card-hide{display:none}
+  .card-hide{display:none!important}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -54,7 +121,7 @@ tailwind.config={theme:{extend:{
      ====================================================================== -->
 
 <!-- ============ 1. STICKY NAV ============ -->
-<header id="top" class="sticky top-0 z-40 bg-cream/85 backdrop-blur border-b border-sage">
+<header id="top" class="sticky top-0 z-40 bg-cream/90 glass border-b border-sage">
   <nav class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3" aria-label="Main">
     <a href="#top" class="flex items-center shrink-0" aria-label="FityFeed home">
       <img src="img/fityfeed-logo.png" alt="FityFeed" width="148" height="60" class="h-9 sm:h-10 w-auto">
@@ -406,8 +473,8 @@ tailwind.config={theme:{extend:{
 </div>
 
 <!-- ============ 4. QUICK-ORDER MODAL ============ -->
-<dialog id="orderDlg" class="w-full max-w-lg m-0 sm:m-auto mt-auto sm:mt-auto p-0 rounded-t-3xl sm:rounded-3xl bg-white text-ink shadow-lift max-h-[92dvh]" aria-labelledby="dlgTitle">
-  <form id="orderForm" method="dialog" class="flex flex-col max-h-[92dvh]" novalidate>
+<dialog id="orderDlg" class="w-full max-w-lg m-0 sm:m-auto mt-auto sm:mt-auto p-0 rounded-t-3xl sm:rounded-3xl bg-white text-ink shadow-lift" aria-labelledby="dlgTitle">
+  <form id="orderForm" method="dialog" class="flex flex-col" novalidate>
     <div class="flex items-center justify-between px-5 pt-5 pb-3 border-b border-sage">
       <div>
         <p class="text-xs font-bold uppercase tracking-wider text-leaf-700">Quick order</p>
@@ -663,6 +730,7 @@ function refresh(){
   form.loc.placeholder=home?'e.g. Flat 3B, near Golpark':'e.g. Gold\'s Gym, Salt Lake';
 }
 form.addEventListener('change',refresh);
+form.addEventListener('input',e=>{if(form.name.value.trim()&&form.loc.value.trim())$('#fErr').classList.add('hidden');});
 function openOrder(bowlId,planId){
   form.querySelector(`[name=bowl][value="${bowlId||'muscle'}"]`).checked=true;
   form.querySelector(`[name=plan][value="${planId||'q1'}"]`).checked=true;
@@ -693,7 +761,10 @@ form.addEventListener('submit',e=>{
     '',
     `Payment: paid via Paytm / UPI to ${CONFIG.upiId}. Screenshot attached.`
   ].join('\n');
-  window.open(waLink(msg),'_blank','noopener');
+  const url=waLink(msg);
+  // Some in-app browsers (Instagram, Facebook) block pop-ups; fall back to opening in the same tab
+  const w=window.open(url,'_blank');
+  if(w){try{w.opener=null;}catch(_){}} else {location.href=url;}
   dlg.close();
 });
 
