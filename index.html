@@ -196,7 +196,7 @@ tailwind.config={theme:{extend:{
         <h2 class="font-display font-bold text-forest text-xl mt-2">Chicken Protein Bowl</h2>
         <p class="text-sm text-ink/70 mt-1">Chicken · chickpeas · Bengal gram · dal · soybeans · fresh veg · Special Green Chutney</p>
         <div class="mt-4 flex items-end justify-between">
-          <p class="font-display text-forest"><s class="mr-1.5 text-lg font-bold text-ink/45"><span class="sr-only">Was </span>₹109</s><span class="text-3xl font-extrabold"><span class="sr-only">now </span>₹99</span><span class="text-sm text-ink/60"> / bowl</span></p>
+          <p class="font-display text-forest"><s class="mr-1.5 text-lg font-bold text-ink/45"><span class="sr-only">Was </span>₹109</s><span class="text-3xl font-extrabold"><span class="sr-only">now </span><span data-price="single">₹99</span></span><span class="text-sm text-ink/60"> / bowl</span></p>
           <button data-order="chicken" class="rounded-full bg-leaf-tint text-forest font-semibold text-sm px-4 h-10 hover:bg-leaf hover:text-white transition">Order this</button>
         </div>
       </div>
@@ -206,7 +206,7 @@ tailwind.config={theme:{extend:{
         <p class="text-[11px] uppercase tracking-wider text-white/75 mt-1">Protein (approx.)</p>
       </div>
       <div class="float d2 absolute -right-2 sm:-right-6 top-[46%] rounded-2xl bg-white border border-sage px-4 py-3 shadow-lift">
-        <p class="font-display text-2xl font-extrabold leading-none text-forest"><s class="mr-1 text-base font-bold text-ink/45"><span class="sr-only">Was </span>₹109</s><span class="sr-only">now </span>₹99</p>
+        <p class="font-display text-2xl font-extrabold leading-none text-forest"><s class="mr-1 text-base font-bold text-ink/45"><span class="sr-only">Was </span>₹109</s><span class="sr-only">now </span><span data-price="single">₹99</span></p>
         <p class="text-[11px] uppercase tracking-wider text-ink/60 mt-1">per bowl</p>
       </div>
     </div>
@@ -523,19 +523,22 @@ const CONFIG = {
   // so it shows up in the kitchen admin under "Website orders". Paste the project URL and the
   // anon (public) key from Supabase -> Project Settings -> API. NEVER the service_role key.
   // Leave both empty and orders still go to WhatsApp, just without being saved.
-  supabaseUrl: '',
-  supabaseAnonKey: ''
+  // The same key also loads the prices from the admin's Settings (web_menu), so a price
+  // changed there shows here when the page loads.
+  supabaseUrl: 'https://jotwklptmcksvpxgqjwv.supabase.co',
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpvdHdrbHB0bWNrc3ZweGdxand2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMzA2MTAsImV4cCI6MjExMjkwNjYxMH0.ugoEzkGwW932a5ntpCk61137AzKOAD6YtPwdAkaWZss'
 };
 
 // Bowls. Launch menu = one bowl. photo = image path without extension (needs .webp and .jpg).
 // rates = price per bowl: single order, then 6-, 12- and 24-day passes.
-// Pass rates are ₹99 for now (no pass discount confirmed). Lower them here to show a saving.
+// These are only the fallback: when the page loads it takes the live prices from the admin's
+// Settings (see loadMenu). Keep them close to Settings for visitors whose connection fails.
 // mrp = the regular price per bowl, shown struck through (₹109) next to the launch price.
 // The hero card and the ₹99 bubble near the top of the page have it typed in: change those too.
 const BOWLS = [
   { id:'chicken', name:'Chicken Protein Bowl', short:'Chicken Protein Bowl', veg:false, tag:'Launch bowl',
     desc:'Chicken, chickpeas, Bengal gram, dal, soybeans & fresh vegetables + Special Green Chutney.',
-    m:{p:38}, mrp:109, rates:{single:99,p6:99,p12:99,p24:99}, photo:'img/bowl-chicken' }
+    m:{p:38}, mrp:109, rates:{single:99,p6:97,p12:94,p24:90}, photo:'img/bowl-chicken' }
 ];
 const PLANS = [
   { id:'q1',  label:'1 bowl',          n:1,  rate:'single' },
@@ -778,6 +781,34 @@ $$('#mnav a').forEach(a=>a.addEventListener('click',()=>{$('#mnav').classList.ad
 const mbar=$('#mbar');addEventListener('scroll',()=>{mbar.style.transform=scrollY>520?'translateY(0)':'';},{passive:true});
 
 renderBowls(); renderPasses(); paintBowls();
+
+/* ---------- Live prices from the admin (Settings) ---------- */
+// Prices on the page come from the admin's Settings when it loads (price per bowl, in paise).
+// If it can't be reached, the CONFIG prices above stay. A bowl missing a price keeps its own.
+async function loadMenu(){
+  if(!CONFIG.supabaseUrl||!CONFIG.supabaseAnonKey) return;
+  const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),5000);
+  try{
+    const r=await fetch(CONFIG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/web_menu',{
+      method:'POST', signal:ctl.signal,
+      headers:{'apikey':CONFIG.supabaseAnonKey,'Authorization':'Bearer '+CONFIG.supabaseAnonKey,'Content-Type':'application/json'},
+      body:'{}'});
+    if(!r.ok) return;
+    const live=((await r.json())||{}).bowls||[];
+    let changed=false;
+    BOWLS.forEach(b=>{
+      const m=live.find(x=>x.id===b.id), pr=m&&m.prices;
+      if(!pr||!['single','p6','p12','p24'].every(k=>Number.isInteger(pr[k])&&pr[k]>0)) return;
+      b.rates={single:pr.single/100,p6:pr.p6/100,p12:pr.p12/100,p24:pr.p24/100}; changed=true;
+    });
+    if(!changed) return;
+    $$('[data-price]').forEach(el=>{const b=BOWLS[0]; if(b.rates[el.dataset.price]) el.textContent=inr(b.rates[el.dataset.price]);});
+    renderBowls(); renderPasses();
+    if(dlg.open) refresh();
+    document.documentElement.dataset.prices='live';
+  }catch(_){}finally{clearTimeout(t);}
+}
+loadMenu();
 </script>
 </body>
 </html>
