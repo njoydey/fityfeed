@@ -196,7 +196,7 @@ tailwind.config={theme:{extend:{
         <h2 class="font-display font-bold text-forest text-xl mt-2">Chicken Protein Bowl</h2>
         <p class="text-sm text-ink/70 mt-1">Chicken · chickpeas · Bengal gram · dal · soybeans · fresh veg · Special Green Chutney</p>
         <div class="mt-4 flex items-end justify-between">
-          <p class="font-display text-forest"><span class="text-3xl font-extrabold">₹99</span><span class="text-sm text-ink/60"> / bowl</span></p>
+          <p class="font-display text-forest"><s class="mr-1.5 text-lg font-bold text-ink/45"><span class="sr-only">Was </span>₹109</s><span class="text-3xl font-extrabold"><span class="sr-only">now </span>₹99</span><span class="text-sm text-ink/60"> / bowl</span></p>
           <button data-order="chicken" class="rounded-full bg-leaf-tint text-forest font-semibold text-sm px-4 h-10 hover:bg-leaf hover:text-white transition">Order this</button>
         </div>
       </div>
@@ -206,7 +206,7 @@ tailwind.config={theme:{extend:{
         <p class="text-[11px] uppercase tracking-wider text-white/75 mt-1">Protein (approx.)</p>
       </div>
       <div class="float d2 absolute -right-2 sm:-right-6 top-[46%] rounded-2xl bg-white border border-sage px-4 py-3 shadow-lift">
-        <p class="font-display text-2xl font-extrabold leading-none text-forest">₹99</p>
+        <p class="font-display text-2xl font-extrabold leading-none text-forest"><s class="mr-1 text-base font-bold text-ink/45"><span class="sr-only">Was </span>₹109</s><span class="sr-only">now </span>₹99</p>
         <p class="text-[11px] uppercase tracking-wider text-ink/60 mt-1">per bowl</p>
       </div>
     </div>
@@ -530,10 +530,12 @@ const CONFIG = {
 // Bowls. Launch menu = one bowl. photo = image path without extension (needs .webp and .jpg).
 // rates = price per bowl: single order, then 6-, 12- and 24-day passes.
 // Pass rates are ₹99 for now (no pass discount confirmed). Lower them here to show a saving.
+// mrp = the regular price per bowl, shown struck through (₹109) next to the launch price.
+// The hero card and the ₹99 bubble near the top of the page have it typed in: change those too.
 const BOWLS = [
   { id:'chicken', name:'Chicken Protein Bowl', short:'Chicken Protein Bowl', veg:false, tag:'Launch bowl',
     desc:'Chicken, chickpeas, Bengal gram, dal, soybeans & fresh vegetables + Special Green Chutney.',
-    m:{p:38}, rates:{single:99,p6:99,p12:99,p24:99}, photo:'img/bowl-chicken' }
+    m:{p:38}, mrp:109, rates:{single:99,p6:99,p12:99,p24:99}, photo:'img/bowl-chicken' }
 ];
 const PLANS = [
   { id:'q1',  label:'1 bowl',          n:1,  rate:'single' },
@@ -545,6 +547,8 @@ const PLANS = [
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const inr=n=>'₹'+n.toLocaleString('en-IN');
+// Regular price struck through, read out as "Was ₹109" by screen readers. Empty when there is no saving.
+const was=(full,now,cls='')=>full>now?`<s class="${cls}"><span class="sr-only">Was </span>${inr(full)}</s> `:'';
 const waLink=t=>`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(t)}`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -642,14 +646,14 @@ function renderPasses(){
   ];
   const anySave=tiers.some(t=>b.rates[t.plan]<b.rates.single);
   $('#passGrid').innerHTML=tiers.map(t=>{
-    const n=PLANS.find(p=>p.id===t.plan).n, rate=b.rates[t.plan], save=b.rates.single-rate;
+    const n=PLANS.find(p=>p.id===t.plan).n, rate=b.rates[t.plan], full=b.mrp||b.rates.single, save=full-rate;
     const badge=t.best?(anySave?'Best Value Pass':'Most Popular'):'';
     return `<article class="relative flex flex-col rounded-3xl p-6 ${t.best?'bg-forest text-white shadow-lift md:-my-3 md:py-9':'bg-cream border border-sage'}">
       ${badge?`<span class="absolute -top-3 left-6 rounded-full bg-gold text-white text-xs font-bold uppercase tracking-wider px-3 py-1">${badge}</span>`:''}
       <h3 class="font-display text-xl font-bold ${t.best?'':'text-forest'}">${t.name}</h3>
       <p class="text-sm ${t.best?'text-white/70':'text-ink/60'}">${t.sub}</p>
-      <p class="mt-5 font-display"><span class="text-4xl font-extrabold">${inr(rate*n)}</span><span class="text-sm ${t.best?'text-white/70':'text-ink/60'}"> for ${n} bowls</span></p>
-      <p class="mt-1 text-sm font-semibold ${t.best?'text-leaf':'text-leaf-700'}">${inr(rate)} per bowl${save>0?` · save ${inr(save*n)}`:''}</p>
+      <p class="mt-5 font-display">${was(full*n,rate*n,`mr-2 text-xl font-bold ${t.best?'text-white/55':'text-ink/45'}`)}<span class="text-4xl font-extrabold">${inr(rate*n)}</span><span class="text-sm ${t.best?'text-white/70':'text-ink/60'}"> for ${n} bowls</span></p>
+      <p class="mt-1 text-sm font-semibold ${t.best?'text-leaf':'text-leaf-700'}">${was(full,rate,'font-normal opacity-75')}${inr(rate)} per bowl${save>0?` · save ${inr(save*n)}`:''}</p>
       <ul class="mt-5 mb-6 grid gap-2 text-sm">${t.perks.map(p=>`<li class="flex gap-2"><svg class="w-5 h-5 shrink-0 ${t.best?'text-leaf':'text-leaf-700'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${p}</li>`).join('')}</ul>
       <button data-order="${b.id}" data-plan="${t.plan}" class="mt-auto h-12 rounded-full font-semibold transition ${t.best?'bg-white text-forest hover:bg-leaf-tint':'bg-forest text-white hover:bg-forest-600'}">Get this pass</button>
     </article>`;}).join('');
@@ -658,7 +662,7 @@ function renderPasses(){
 /* ---------- Order modal ---------- */
 const dlg=$('#orderDlg'), form=$('#orderForm');
 $('#fBowl').innerHTML=BOWLS.map(b=>`<label class="chip"><input class="sr-only" type="radio" name="bowl" value="${b.id}"><span class="flex items-center gap-3 rounded-xl border border-sage px-3 py-2.5 text-sm">
-  <span class="${b.veg?'text-green-700':'text-red-600'}"><span class="dot"></span></span><span class="flex-1"><b class="block leading-tight">${esc(b.name)}</b><span class="text-xs text-ink/60">Approx. ${b.m.p}g protein · ${inr(b.rates.single)} / bowl</span></span></span></label>`).join('');
+  <span class="${b.veg?'text-green-700':'text-red-600'}"><span class="dot"></span></span><span class="flex-1"><b class="block leading-tight">${esc(b.name)}</b><span class="text-xs text-ink/60">Approx. ${b.m.p}g protein · ${was(b.mrp||0,b.rates.single)}${inr(b.rates.single)} / bowl</span></span></span></label>`).join('');
 $('#fQty').innerHTML=PLANS.map((p,i)=>`<label class="chip"><input class="sr-only" type="radio" name="plan" value="${p.id}" ${i?'':'checked'}><span class="block rounded-xl border border-sage px-3 py-2.5 text-sm text-center"><b class="block">${p.label}</b><span class="text-xs text-ink/60" data-pp="${p.id}"></span></span></label>`).join('');
 
 function current(){
@@ -667,7 +671,7 @@ function current(){
 }
 function refresh(){
   const {f,b,p,rate,total}=current();
-  PLANS.forEach(x=>{$(`[data-pp="${x.id}"]`).textContent=inr(b.rates[x.rate]*x.n);});
+  PLANS.forEach(x=>{$(`[data-pp="${x.id}"]`).innerHTML=was((b.mrp||0)*x.n,b.rates[x.rate]*x.n)+inr(b.rates[x.rate]*x.n);});
   $('#fTotal').textContent=inr(total);
   $('#fBreak').textContent=`${p.n} × ${inr(rate)}${p.pass&&rate<b.rates.single?' (pass rate)':''}`;
   const up=`upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.upiName)}&am=${total}&cu=INR&tn=${encodeURIComponent('FityFeed '+b.short)}`;
